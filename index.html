@@ -34,7 +34,8 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-  font-size:16px;line-height:1.55;letter-spacing:-.01em;
+  font-size:16px;line-height:1.62;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
@@ -87,7 +88,7 @@ a:hover{text-decoration:underline}
 @media (min-width:768px){.hero{padding:76px 0 4px}}
 .hero .eyebrow{font-size:14px;font-weight:600;color:var(--blue-dark);margin-bottom:14px}
 .hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.2;letter-spacing:-.035em;font-weight:700;margin-bottom:18px;max-width:620px}
-.hero .lead{font-size:17px;color:var(--sub);max-width:520px;margin-bottom:30px}
+.hero .lead{font-size:17px;line-height:1.62;color:var(--sub);max-width:520px;margin-bottom:30px}
 @media (min-width:768px){.hero .lead{font-size:18px}}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
@@ -116,45 +117,54 @@ a:hover{text-decoration:underline}
 @media (min-width:768px){.step-head{padding:48px 0 4px}}
 .step-head .kicker{font-size:13.5px;font-weight:600;color:var(--blue-dark);margin-bottom:10px}
 .step-head h2{font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.03em;font-weight:700;margin-bottom:10px}
-.step-head p{color:var(--sub);font-size:15.5px;max-width:620px}
-.block{margin-top:34px}
-.block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.block-title{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.step-head p{color:var(--sub);font-size:15.5px;line-height:1.65;max-width:620px}
+.block{margin-top:38px}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.block-title{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.45}
 .block-title .count{color:var(--sub);font-weight:500;font-size:14px;margin-left:6px}
-.block-desc{color:var(--sub);font-size:14px;margin:-4px 0 12px}
+.block-desc{color:var(--sub);font-size:14px;line-height:1.62;margin:-4px 0 14px}
 
 /* note / banner */
-.note{border-radius:14px;background:var(--bg-sub);border:1px solid var(--line-soft);padding:14px 16px;font-size:14px;color:var(--text-2)}
+.note{border-radius:14px;background:var(--bg-sub);border:1px solid var(--line-soft);padding:14px 16px;font-size:14px;line-height:1.62;color:var(--text-2)}
 .note b{font-weight:600}
 .note.blue{background:var(--blue-weak-2);border-color:#D6E7FF}
 .note.amber{background:var(--amber-bg);border-color:#FBE0BC;color:#7A3E05}
 .note.red{background:var(--red-bg);border-color:#F9D2CE;color:#7A1B13}
 .note ul{margin:8px 0 0;padding-left:2px}
-.note li{position:relative;padding-left:12px;margin-top:4px;font-size:13.5px}
+.note li{position:relative;padding-left:12px;margin-top:6px;font-size:13.5px;line-height:1.6}
 .note li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
 
 /* category cards */
-.cat-list{display:grid;gap:10px;margin-top:4px}
-.cat{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff;transition:border-color .15s,background .15s}
+.cat-list{display:grid;gap:12px;margin-top:6px;align-items:start}
+.cat{border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px 16px;background:#fff;transition:border-color .15s,background .15s;display:flex;flex-direction:column}
 .cat:hover{border-color:#D1D6DB}
 .cat.is-on{border-color:var(--blue);background:var(--blue-weak-2)}
-.cat-top{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;cursor:pointer}
+.cat-top{display:grid;grid-template-columns:22px minmax(0,1fr);gap:13px;align-items:start;cursor:pointer}
 .cat-top input{margin-top:2px}
-.cat-actions{display:flex;justify-content:flex-start;margin-top:9px;margin-left:38px}
-.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:baseline;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
-.ex .n{font-weight:600;font-size:15px}
-.ex .p{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.ex .i{grid-column:1/-1;font-size:12.5px;color:var(--sub);line-height:1.5}
-.cat .name{font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cat .example-price{font-size:12.5px;color:var(--text-2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px;white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
-.cat .taglet{font-size:11px;font-weight:600;color:var(--sub);background:var(--line-soft);border-radius:6px;padding:2px 7px}
-.cat .desc{color:var(--sub);font-size:14px;margin-top:3px}
-@media (min-width:700px){#example-list{grid-template-columns:1fr 1fr}}
-.cat .examples{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
-.cat .example-items{font-size:12.5px;color:var(--sub-2);line-height:1.5;margin-top:6px}
-.cat .apply{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13px;font-weight:600;color:var(--blue-dark)}
+.cat-head{display:block}
+.cat .name{font-weight:600;font-size:15.5px;letter-spacing:-.02em;line-height:1.45}
+.cat .example-price{font-size:12px;font-weight:700;color:var(--blue-dark);background:var(--blue-weak);border-radius:7px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.5}
+.cat .taglet{display:inline-block;vertical-align:2px;margin-left:7px;font-size:11px;font-weight:700;color:var(--sub-2);background:var(--line-soft);border-radius:6px;padding:1px 6px;line-height:1.6}
+.cat .desc{color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px}
+.cat .example-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:10px 12px 12px;background:var(--bg-sub);border:1px solid var(--line-soft);border-radius:12px}
+.cat .xrow{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.cat .example-items .xlabel{font-size:11.5px;font-weight:700;color:var(--sub-2);letter-spacing:.01em}
+.cat .example-items .chp{background:#fff;border-color:var(--line)}
+.cat .apply{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-size:13px;font-weight:600;color:var(--blue-dark)}
 .cat .apply:hover{background:var(--blue-weak)}
-@media (max-width:480px){.cat{padding:14px}.cat .examples{gap:8px}}
+.cat-actions{display:flex;justify-content:flex-start;margin-top:auto;padding-top:14px;margin-left:35px}
+@media (min-width:820px){#cat-list{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cat{padding:15px}}
+
+/* landing example cards */
+#example-list{display:grid;gap:12px;margin-top:6px;align-items:start}
+@media (min-width:700px){#example-list{grid-template-columns:1fr 1fr}}
+.ex{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff;display:flex;flex-direction:column}
+.ex-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ex .n{font-weight:600;font-size:15.5px;letter-spacing:-.02em;line-height:1.45}
+.ex .p{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--blue-dark);background:var(--blue-weak);border-radius:8px;padding:3px 9px}
+.ex .i{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;padding-top:13px;border-top:1px solid var(--line-soft)}
+.chp{font-size:12.5px;color:var(--text-2);background:var(--bg-sub);border:1px solid var(--line-soft);border-radius:8px;padding:3px 8px;line-height:1.5;white-space:nowrap}
 
 /* accordion */
 .acc{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:10px;overflow:hidden}
@@ -169,15 +179,15 @@ a:hover{text-decoration:underline}
 @media (max-width:560px){.acc>summary{padding:14px 15px;gap:8px}.acc>summary .meta .sub-count{display:none}}
 
 /* feature rows */
-.feat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:15px 18px;border-top:1px solid var(--line-soft);align-items:start;transition:background .12s}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px 18px;border-top:1px solid var(--line-soft);align-items:start;transition:background .12s}
 .feat:first-child{border-top:0}
 .feat:hover{background:#FCFCFD}
 .feat.is-on{background:var(--blue-weak-2)}
 .feat-top{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
 .feat-top input{margin-top:3px}
-.feat .name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.4}
-.feat .desc{color:var(--sub);font-size:13.5px;margin-top:3px;line-height:1.5}
-.feat .eg{color:var(--sub-2);font-size:13px;margin-top:3px}
+.feat .name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.45}
+.feat .desc{display:block;color:var(--sub);font-size:13.5px;margin-top:5px;line-height:1.62}
+.feat .eg{display:block;color:var(--sub-2);font-size:12.5px;margin-top:7px;line-height:1.55;padding-left:9px;border-left:2px solid var(--line)}
 .feat .right{display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right}
 .feat .price{font-size:14.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .feat .price .unit{display:block;font-size:12px;font-weight:500;color:var(--sub-2);margin-top:1px}
@@ -202,6 +212,8 @@ a:hover{text-decoration:underline}
 .sel-box{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;background:#fff}
 .sel-box .head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--sub)}
 .sel-box .head b{color:var(--text);font-size:15px}
+.sel-box .sel-list{margin-top:12px}
+.sel-box .ftab thead th{padding-bottom:10px}
 .empty{color:var(--sub-2);font-size:14px;padding:6px 0}
 
 /* guidance card */
@@ -223,10 +235,12 @@ a:hover{text-decoration:underline}
 .cond .amount{font-size:14px;font-weight:600;white-space:nowrap}
 
 /* scope */
-.group{border:0;border-top:1px solid var(--line-soft);padding:22px 0 0;margin:0 0 22px;min-width:0}
+.group{border:0;border-top:1px solid var(--line-soft);padding:26px 0 0;margin:0 0 26px;min-width:0}
 .group:first-of-type{border-top:0;padding-top:0}
-.group>legend,.group .label{font-weight:600;font-size:15.5px;padding:0;margin-bottom:4px;display:block}
-.group .sub{color:var(--sub);font-size:13.5px;margin-bottom:12px}
+.group>legend,.group .label{display:block;float:left;width:100%;font-weight:600;font-size:15.5px;letter-spacing:-.02em;padding:0;margin:0 0 5px}
+.group::after{content:"";display:table;clear:both}
+.group>*{clear:both}
+.group .sub{clear:both;color:var(--sub);font-size:13.5px;line-height:1.6;margin-bottom:14px}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choice{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:14.5px;background:#fff;cursor:pointer;transition:border-color .12s,background .12s}
 .choice:hover{border-color:#D1D6DB}
@@ -245,15 +259,15 @@ textarea.input{min-height:92px;resize:vertical;line-height:1.6}
 .field>label,.field>.label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
 .field .req{font-size:11.5px;font-weight:600;color:var(--blue-dark);background:var(--blue-weak);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .field .opt{font-size:12px;font-weight:500;color:var(--sub-2);margin-left:6px}
-.hint{font-size:13px;color:var(--sub);margin-top:6px}
+.hint{font-size:13px;color:var(--sub);line-height:1.62;margin-top:8px}
 .err{font-size:13px;color:var(--red);margin-top:6px;font-weight:500}
 .checkline{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text-2);min-height:36px;cursor:pointer}
 .special-list{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:720px){.special-list{grid-template-columns:1fr 1fr}}
-.special{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;cursor:pointer;background:#fff}
+.special{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;cursor:pointer;background:#fff}
 .special:has(input:checked){border-color:#FBE0BC;background:var(--amber-bg)}
-.special b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.special span.d{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.special b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.45}
+.special span.d{display:block;color:var(--sub);font-size:12.5px;line-height:1.55;margin-top:4px}
 .special input{margin-top:2px}
 
 /* summary */
@@ -266,7 +280,7 @@ textarea.input{min-height:92px;resize:vertical;line-height:1.6}
 .status.unsupported{background:var(--red-bg);color:var(--red)}
 .status .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
 .rows{margin-top:8px}
-.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;line-height:1.5}
 .rows li:last-child{border-bottom:0}
 .rows .k{color:var(--text-2)}
 .rows .k .m{color:var(--sub-2);font-size:12.5px;margin-left:6px}
@@ -286,13 +300,18 @@ textarea.input{min-height:92px;resize:vertical;line-height:1.6}
 .sum-card .sub{font-size:12.5px;color:var(--sub-2);margin-top:6px}
 .sum-card .meta{margin:0}
 .export .note{background:#fff}
-.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;font-size:14px;line-height:1.6}
 .kv dt{color:var(--sub)}
 .kv dd{color:var(--text-2);word-break:break-word;white-space:pre-wrap}
-@media (max-width:520px){.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}}
-ul.bullet{margin-top:4px}
-ul.bullet li{position:relative;padding-left:17px;font-size:13.5px;color:var(--text-2);margin-top:5px}
-ul.bullet li::before{content:"";position:absolute;left:4px;top:8.5px;width:4px;height:4px;border-radius:50%;background:var(--sub-2);opacity:.65}
+@media (max-width:520px){
+  .kv{grid-template-columns:1fr;gap:0}
+  .kv dt{font-size:12.5px;color:var(--sub-2);margin-top:13px}
+  .kv dt:first-child{margin-top:0}
+  .kv dd{margin:2px 0 0;font-size:14.5px;color:var(--text)}
+}
+ul.bullet{margin-top:6px}
+ul.bullet li{position:relative;padding-left:17px;font-size:14px;color:var(--text-2);line-height:1.65;margin-top:8px}
+ul.bullet li::before{content:"";position:absolute;left:4px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--sub-2);opacity:.65}
 
 /* export */
 .export{border:1px solid var(--line);border-radius:20px;background:var(--bg-sub);padding:22px;margin-top:26px}
@@ -379,7 +398,7 @@ body.has-bar{padding-bottom:0}
 /* 포함 기능 표 */
 .ftab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:2px}
 .ftab th{font-size:12px;font-weight:600;color:var(--sub-2);text-align:left;padding:0 0 9px;border-bottom:1px solid var(--line);letter-spacing:.01em}
-.ftab td{padding:11px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline;color:var(--text-2);line-height:1.45}
+.ftab td{padding:12px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline;color:var(--text-2);line-height:1.55}
 .ftab tbody tr:last-child td{border-bottom:0}
 .ftab tr.grp td{padding:16px 0 5px;border-bottom:0;font-size:12.5px;font-weight:700;color:var(--blue-dark)}
 .ftab tr:first-child.grp td{padding-top:6px}
@@ -397,11 +416,11 @@ body.has-bar{padding-bottom:0}
 
 /* 체크·제외 리스트 */
 .checklist{margin-top:2px}
-.checklist li{position:relative;padding-left:23px;font-size:14px;color:var(--text-2);margin-top:8px;line-height:1.55}
+.checklist li{position:relative;padding-left:23px;font-size:14px;color:var(--text-2);margin-top:10px;line-height:1.62}
 .checklist li::before{content:"✓";position:absolute;left:1px;top:1px;color:var(--blue);font-weight:800;font-size:13px;line-height:1.6}
 .checklist li:first-child{margin-top:0}
 .minuslist{margin-top:2px}
-.minuslist li{position:relative;padding-left:19px;font-size:13.5px;color:var(--sub);margin-top:7px;line-height:1.55}
+.minuslist li{position:relative;padding-left:19px;font-size:13.5px;color:var(--sub);margin-top:8px;line-height:1.62}
 .minuslist li::before{content:"–";position:absolute;left:2px;top:0;color:var(--sub-2)}
 .minuslist li:first-child{margin-top:0}
 .inc-h{font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:.01em;margin:22px 0 9px;padding-top:18px;border-top:1px solid var(--line-soft)}
@@ -511,12 +530,12 @@ body.has-bar{padding-bottom:0}
             <h2 class="block-title">자주 찾는 조합의 예시 견적</h2>
           </div>
           <ul class="cat-list" id="example-list">
-            <li class="ex"><span class="n">엑셀 통합</span><span class="p">79,000원</span><span class="i">동일 양식 파일 여러 개 불러오기 · 여러 파일 데이터 통합 · Excel 저장</span></li>
-            <li class="ex"><span class="n">그래프 자동 생성</span><span class="p">69,000원</span><span class="i">기본 그래프 생성 · 그래프 이미지 저장</span></li>
-            <li class="ex"><span class="n">논문용 그래프</span><span class="p">99,000원</span><span class="i">기본 그래프 생성 · 색상·축·범례 사용자 설정 · 논문·보고서 지정 그래프 양식 · 그래프 이미지 저장</span></li>
-            <li class="ex"><span class="n">실험 데이터 분석</span><span class="p">109,000원</span><span class="i">기초 통계 · 기준별 합격·불합격 판정 · 기본 그래프 생성 · Excel 저장</span></li>
-            <li class="ex"><span class="n">보고서 자동 작성</span><span class="p">159,000원</span><span class="i">항목별 집계 · 기초 통계 · 기본 그래프 생성 · 고객 지정 양식 PDF 보고서</span></li>
-            <li class="ex"><span class="n">데이터 분석 대시보드</span><span class="p">199,000원</span><span class="i">항목별 집계 · 기간별·항목별 비교 분석 · 기본 그래프 생성 · 핵심 지표 요약 카드 · 검색 및 필터 · Excel 저장</span></li>
+            <li class="ex"><div class="ex-top"><span class="n">엑셀 통합</span><span class="p">79,000원</span></div><div class="i"><span class="chp">동일 양식 파일 여러 개 불러오기</span><span class="chp">여러 파일 데이터 통합</span><span class="chp">Excel 저장</span></div></li>
+            <li class="ex"><div class="ex-top"><span class="n">그래프 자동 생성</span><span class="p">69,000원</span></div><div class="i"><span class="chp">기본 그래프 생성</span><span class="chp">그래프 이미지 저장</span></div></li>
+            <li class="ex"><div class="ex-top"><span class="n">논문용 그래프</span><span class="p">99,000원</span></div><div class="i"><span class="chp">기본 그래프 생성</span><span class="chp">색상·축·범례 사용자 설정</span><span class="chp">논문·보고서 지정 그래프 양식</span><span class="chp">그래프 이미지 저장</span></div></li>
+            <li class="ex"><div class="ex-top"><span class="n">실험 데이터 분석</span><span class="p">109,000원</span></div><div class="i"><span class="chp">기초 통계</span><span class="chp">기준별 합격·불합격 판정</span><span class="chp">기본 그래프 생성</span><span class="chp">Excel 저장</span></div></li>
+            <li class="ex"><div class="ex-top"><span class="n">보고서 자동 작성</span><span class="p">159,000원</span></div><div class="i"><span class="chp">항목별 집계</span><span class="chp">기초 통계</span><span class="chp">기본 그래프 생성</span><span class="chp">고객 지정 양식 PDF 보고서</span></div></li>
+            <li class="ex"><div class="ex-top"><span class="n">데이터 분석 대시보드</span><span class="p">199,000원</span></div><div class="i"><span class="chp">항목별 집계</span><span class="chp">기간별·항목별 비교 분석</span><span class="chp">기본 그래프 생성</span><span class="chp">핵심 지표 요약 카드</span><span class="chp">검색 및 필터</span><span class="chp">Excel 저장</span></div></li>
           </ul>
           <p class="hint">실제 고객 사례가 아닌 기능 조합 예시입니다. 같은 조합을 선택하면 같은 금액이 계산됩니다.</p>
         </div>
@@ -1673,6 +1692,14 @@ body.has-bar{padding-bottom:0}
   function featureNames(features) {
     return features.map(function (p) { return FEATURE_MAP[p[0]].name; }).join(' · ');
   }
+  function featureChips(features, label) {
+    var frag = document.createDocumentFragment();
+    if (label) frag.appendChild(h('span', 'xlabel', label));
+    features.forEach(function (p) {
+      frag.appendChild(h('span', 'chp', FEATURE_MAP[p[0]].name));
+    });
+    return frag;
+  }
 
   function buildExamples() {
     var list = $('#example-list');
@@ -1680,9 +1707,13 @@ body.has-bar{padding-bottom:0}
     list.textContent = '';
     EXAMPLES.forEach(function (ex) {
       var li = h('li', 'ex');
-      li.appendChild(h('span', 'n', ex.label));
-      li.appendChild(h('span', 'p', money(exampleTotal(ex.features))));
-      li.appendChild(h('span', 'i', featureNames(ex.features)));
+      var top = h('div', 'ex-top');
+      top.appendChild(h('span', 'n', ex.label));
+      top.appendChild(h('span', 'p', money(exampleTotal(ex.features))));
+      li.appendChild(top);
+      var items = h('div', 'i');
+      items.appendChild(featureChips(ex.features));
+      li.appendChild(items);
       list.appendChild(li);
     });
   }
@@ -1701,13 +1732,20 @@ body.has-bar{padding-bottom:0}
       cb.value = c.id;
       label.appendChild(cb);
       var body = h('div');
+      var head = h('div', 'cat-head');
       var name = h('div', 'name');
       name.appendChild(h('span', null, c.name));
       name.appendChild(h('span', 'taglet', c.id));
-      name.appendChild(h('span', 'example-price', '예: ' + money(exampleTotal(c.features))));
-      body.appendChild(name);
+      head.appendChild(name);
+      body.appendChild(head);
       body.appendChild(h('div', 'desc', c.desc));
-      body.appendChild(h('div', 'example-items', featureNames(c.features)));
+      var items = h('div', 'example-items');
+      var xrow = h('div', 'xrow');
+      xrow.appendChild(h('span', 'xlabel', '포함 기능'));
+      xrow.appendChild(h('span', 'example-price', '예: ' + money(exampleTotal(c.features))));
+      items.appendChild(xrow);
+      items.appendChild(featureChips(c.features));
+      body.appendChild(items);
       label.appendChild(body);
       li.appendChild(label);
 

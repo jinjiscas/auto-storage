@@ -902,7 +902,7 @@ body.has-bar{padding-bottom:0}
   /* ============================================================
      설정 상수 (배포 시 여기만 바꾸면 됩니다)
      ============================================================ */
-  var CONSULT_CHANNEL_URL = '';           // 상담 채널 URL. 비어 있으면 '미설정' 안내만 표시합니다.
+  var CONSULT_CHANNEL_URL = 'http://pf.kakao.com/_vxaCeX/chat';           // 상담 채널 URL. 비어 있으면 '미설정' 안내만 표시합니다.
   var PRICE_VERSION = '2.1';
   var BASE_PRICE = 39000;
   var MIN_ORDER = 59000;                  // 최소 주문 금액 (지현님 확정)
@@ -2399,7 +2399,7 @@ body.has-bar{padding-bottom:0}
       a.href = CONSULT_CHANNEL_URL;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = '상담 채널 열기';
+      a.textContent = '카카오톡 상담 채널 열기';
       consult.appendChild(a);
       consult.appendChild(h('p', 'hint', '채널이 열리면 복사한 상담 내용을 붙여넣고, JSON 파일과 샘플을 첨부해 주세요.'));
     } else {
